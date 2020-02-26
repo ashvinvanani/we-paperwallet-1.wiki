@@ -35,11 +35,11 @@ There is already a bunch of design variation in the _wallets_ directory. Choose 
 ## Step 5: Assemble the pieces
 
 You can now add your currency in **main_currency_config** object in _js/config.js_ file as shown below.
-    `**coin_name**: Name of your currency (it should be the same as the filenames you used, but capitalized as you like)
+    **coin_name**: Name of your currency (it should be the same as the filenames you used, but capitalized as you like)
     **network_version**: It is the network version you found earlier.
     **privatekey_prefix**: is the private key prefix you found earlier.
     **wif_start**: Find the first letter of a WIF address in classic format as mentioned below.
-    **cwif_start**: Find the first letter of a WIF address in compressed format (cwif) as mentioned below.`
+    **cwif_start**: Find the first letter of a WIF address in compressed format (cwif) as mentioned below.
 
 ## Step 6: First letter of a WIF address in classic and compressed format
 
