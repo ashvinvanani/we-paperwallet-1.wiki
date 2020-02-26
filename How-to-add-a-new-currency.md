@@ -22,7 +22,7 @@ Each currency use a specific prefix in both public address and WIF private key a
 > If you get an error, you can try `Bitcoin.Address.decodeString('1Kbhqr4Q1V6FQA7CU5N32x5729JWBdoNjW').slice(0, -20).map(x => "0x"+ x.toString(16))`. Some currencies like ZCash use two number instead of one. In this case you should use both number like this:`[0x1c,0xb8]`. If you still have an error there is probably some changes in the address format and we won't be able to support it.
 
 5. Now, we will need a private key in Wallet Import Format (WIF). Go to your software wallet and find the console (usually in the Debug window). Now run the following command with your own public address: `dumpprivkey DJYXr7uhXYVNoWnYxtvihJNHvzWXBZfG9G` This is you private key.
-6. Go back to the javascript console on the website and run the following command with your private key: `"0x"+Bitcoin.Base58.decode("6K2S1XZ2iAagtfMCMcp3PtuwiS2fAyvA9LfpaCYQGtjALCMaVbi")[0].toString(16)` This is the `private key prefix`. Again, an error means "won't support".
+6. Go back to the javascript console on the website and run the following command with your private key: `"0x"+Bitcoin.Base58.decode("6K2S1XZ2iAagtfMCMcp3PtuwiS2fAyvA9LfpaCYQGtjALCMaVbi")[0].toString(16)` This is the **Private Key Prefix**. Again, an error means "won't support".
 
 ## Step 3: Find a good logo
 
@@ -30,16 +30,16 @@ Find a good logo for your coin and resize it to 128x128 pixels. Save it as a PNG
 
 ## Step 4: Choose a design
 
-There is already a bunch of design variation in the wallets directory. Choose one and copy it with the same name as the logo file. You can also go for your own design.
+There is already a bunch of design variation in the _wallets_ directory. Choose one and copy it with the same name as the logo file. You can also go for your own design.
 
 ## Step 5: Assemble the pieces
 
-You can now add your currency in main_currency_config object in js/config.js file as shown below.
-    coin_name: Name of your currency (it should be the same as the filenames you used, but capitalized as you like)
-    network_version: It is the network version you found earlier.
-    privatekey_prefix: is the private key prefix you found earlier.
-    wif_start: Find the first letter of a WIF address in classic format as mentioned below.
-    cwif_start: Find the first letter of a WIF address in compressed format (cwif) as mentioned below.
+You can now add your currency in **main_currency_config** object in _js/config.js_ file as shown below.
+    `**coin_name**: Name of your currency (it should be the same as the filenames you used, but capitalized as you like)`
+    `**network_version**: It is the network version you found earlier.`
+    `**privatekey_prefix**: is the private key prefix you found earlier.`
+    `**wif_start**: Find the first letter of a WIF address in classic format as mentioned below.`
+    `**cwif_start**: Find the first letter of a WIF address in compressed format (cwif) as mentioned below.`
 
 ## Step 6: First letter of a WIF address in classic and compressed format
 
