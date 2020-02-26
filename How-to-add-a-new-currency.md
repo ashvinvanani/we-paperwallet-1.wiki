@@ -34,16 +34,28 @@ There is already a bunch of design variation in the _wallets_ directory. Choose 
 
 ## Step 5: Assemble the pieces
 
-You can now add your currency in **main_currency_config** object in _js/config.js_ file as shown below.
-    **coin_name**: Name of your currency (it should be the same as the filenames you used, but capitalized as you like)
-    **network_version**: It is the network version you found earlier.
-    **privatekey_prefix**: is the private key prefix you found earlier.
-    **wif_start**: Find the first letter of a WIF address in classic format as mentioned below.
-    **cwif_start**: Find the first letter of a WIF address in compressed format (cwif) as mentioned below.
+You can now add your currency in **main_currency_config** object of _js/config.js_ file as shown below.<br/>
+**coin_name** : Name of your currency (it should be the same as the filenames you used, but capitalized as you like)<br/>
+**network_version** : It is the network version you found earlier.<br/>
+**privatekey_prefix** : is the private key prefix you found earlier.<br/>
+**wif_start** : Find the first letter of a WIF address in classic format as mentioned below.<br/>
+**cwif_start** : Find the first letter of a WIF address in compressed format (cwif) as mentioned below.
 
 ## Step 6: First letter of a WIF address in classic and compressed format
+To find the first letter of a WIF address in classic and compressed format follow the steps below.
+1. Go to the Bulk wallet tab and generate a series (at least 100) of classic addresses (don't check "Compressed addresses?").
+2. Look at the first letter of the generated private keys (third column). If it's always the same letter, this is your **wif_start** (ex: "7"). If there is two different letter, enclose them in brackets (ex: "[LK]"). This is case sensitive.
+3. Do the same after checking "Compressed addresses?". This is the **cwif_start**.
 
-1. Go the Bulk wallet tab and generate a series (at least 100) of classic addresses (don't check "Compressed addresses?").
-2. Look at the first letter of the generated private keys (third column). If it's always the same letter, this is your wif_start (ex: "7"). If there is two different letter, enclose them in brackets (ex: "[LK]"). This is case sensitive.
-3. Do the same after checking "Compressed addresses?". This is the cwif_start.
+## Step 7: The donation address
 
+The last parameter is the donation address for this currency. Since you just did the work, why not use your own ? If you wan to support we-paperwallet, you can also leave that blank and we will add one ourselves.
+
+## Step 8: Test that
+
+To validate all that, we need to check that everything went fine and that generated addresses are correctly imported in a software wallet.
+
+1. Generate a couple of public address and private key in your new website
+2. Go to the console of your software wallet and run the following command with your new private key: `importprivkey 6Kkv52j7sk7eZ2ZezFqwCfFuccU7ouMdfYQcGCYuaFHtETow8nC`
+3. Check in the UI that the corresponding public address appears correctly
+4. Repeat that with a few addresses. If no error appears and all addresses match, all is well, nicely done !
