@@ -6,33 +6,33 @@ Before starting, keep in mind that there is some currency that we cannot support
 
 * GroestlCoin: use the Grøstl hash instead of SHA-256 for the checksum in the address
 
-## Step one: download a local copy of the website
+## Step 1: Download a local copy of the website
 
 Download https://github.com/flash-coin/we-paperwalletarchive/master.zip, extract it on your disk and open index.html with your browser.
 
-Step two: Find the prefixes for the address format of your currency
+## Step 2: Find the prefixes for the address format of your currency
 
 Each currency use a specific prefix in both public address and WIF private key as a marker of validity of the address. We need to find them to generate valid wallet for your currency. You could find those directly in the source code of software wallet, but it's easier to extract them from actual addresses. If you are curious, you can find more details here: https://en.bitcoin.it/wiki/Technical_background_of_version_1_Bitcoin_addresses
 
 1. Download and run a wallet software for your currency
-2. Copy a public address (usually in the "receive" tab
+2. Copy a public address (usually in the "receive" tab)
 3. Go to development tools (usually F12) and go to the javascript console.
-4. Run the following command with the address you just copied: "0x"+Bitcoin.Address.decodeString('DJYXr7uhXYVNoWnYxtvihJNHvzWXBZfG9G')[0].toString(16) You should get a hexadecimal number like 0x1e. This is the network version.
+4. Run the following command with the address you just copied: `"0x"+Bitcoin.Address.decodeString('DJYXr7uhXYVNoWnYxtvihJNHvzWXBZfG9G')[0].toString(16)` You should get a hexadecimal number like 0x1e. This is the **Network Version**.
 
-If you get an error, you can try Bitcoin.Address.decodeString('1Kbhqr4Q1V6FQA7CU5N32x5729JWBdoNjW').slice(0, -20).map(x => "0x"+ x.toString(16)). Some currencies like ZCash use two number instead of one. In this case you should use both number like this:[0x1c,0xb8]. If you still have an error there is probably some changes in the address format and we won't be able to support it.
+> If you get an error, you can try `Bitcoin.Address.decodeString('1Kbhqr4Q1V6FQA7CU5N32x5729JWBdoNjW').slice(0, -20).map(x => "0x"+ x.toString(16))`. Some currencies like ZCash use two number instead of one. In this case you should use both number like this:`[0x1c,0xb8]`. If you still have an error there is probably some changes in the address format and we won't be able to support it.
 
-5. Now, we will need a private key in Wallet Import Format (WIF). Go to your software wallet and find the console (usually in the Debug window). Now run the following command with your own public address: dumpprivkey DJYXr7uhXYVNoWnYxtvihJNHvzWXBZfG9G This is you private key.
-6. Go back to the javascript console on the website and run the following command with your private key: "0x"+Bitcoin.Base58.decode("6K2S1XZ2iAagtfMCMcp3PtuwiS2fAyvA9LfpaCYQGtjALCMaVbi")[0].toString(16) This is the private key prefix. Again, an error means "won't support".
+5. Now, we will need a private key in Wallet Import Format (WIF). Go to your software wallet and find the console (usually in the Debug window). Now run the following command with your own public address: `dumpprivkey DJYXr7uhXYVNoWnYxtvihJNHvzWXBZfG9G` This is you private key.
+6. Go back to the javascript console on the website and run the following command with your private key: `"0x"+Bitcoin.Base58.decode("6K2S1XZ2iAagtfMCMcp3PtuwiS2fAyvA9LfpaCYQGtjALCMaVbi")[0].toString(16)` This is the `private key prefix`. Again, an error means "won't support".
 
-## Step three: Find a good logo
+## Step 3: Find a good logo
 
-Find a good logo for your coin and resize it to 128x128 pixels. Save it as a PNG file and copy it in the logos directory. It's filename should be currency.png, all lowercase (ex: wecoin.png).
+Find a good logo for your coin and resize it to 128x128 pixels. Save it as a PNG file and copy it in the _logos_ directory. It's filename should be currency_name.png, all lowercase (ex: wecoin.png).
 
-## Step four: Choose a design
+## Step 4: Choose a design
 
 There is already a bunch of design variation in the wallets directory. Choose one and copy it with the same name as the logo file. You can also go for your own design.
 
-## Step five: Assemble the pieces
+## Step 5: Assemble the pieces
 
 You can now add your currency in main_currency_config object in js/config.js file as shown below.
     coin_name: Name of your currency (it should be the same as the filenames you used, but capitalized as you like)
@@ -41,7 +41,7 @@ You can now add your currency in main_currency_config object in js/config.js fil
     wif_start: Find the first letter of a WIF address in classic format as mentioned below.
     cwif_start: Find the first letter of a WIF address in compressed format (cwif) as mentioned below.
 
-## Step six: First letter of a WIF address in classic and compressed format
+## Step 6: First letter of a WIF address in classic and compressed format
 
 1. Go the Bulk wallet tab and generate a series (at least 100) of classic addresses (don't check "Compressed addresses?").
 2. Look at the first letter of the generated private keys (third column). If it's always the same letter, this is your wif_start (ex: "7"). If there is two different letter, enclose them in brackets (ex: "[LK]"). This is case sensitive.
